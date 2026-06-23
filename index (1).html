@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PD UK Research delivers evidence-based health protocols for adults over 50. Personalised guidance built on peer-reviewed science." />
+  <title>PD UK Research | Health Protocols for Older Adults</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --plum:        #4A2C4D;
+      --plum-dark:   #2e1a31;
+      --plum-mid:    #6b3f6f;
+      --plum-pale:   #f0e6f1;
+      --cream:       #FBF8F3;
+      --cream-alt:   #EDE5DB;
+      --ink:         #1c1018;
+      --ink-mid:     #4a3d4c;
+      --ink-light:   #8a7a8c;
+      --border:      rgba(74,44,77,0.13);
+      --r:           10px;
+      --r-lg:        18px;
+    }
+
+    /* ─── BASE ───────────────────────────────────────────── */
+    body {
+      font-family: 'Anek Telugu', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── HEADER ─────────────────────────────────────────── */
+    header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 200;
+      background: rgba(251,248,243,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      height: 68px;
+      display: flex;
+      align-items: center;
+      padding: 0 5vw;
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .logo-main {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--plum);
+      letter-spacing: 0.02em;
+    }
+    .logo-sub {
+      font-size: 0.65rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    nav { display: flex; align-items: center; gap: 2rem; }
+    nav a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-mid);
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--plum); }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--plum);
+      color: var(--cream);
+      font-family: 'Anek Telugu', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.55rem 1.3rem;
+      border-radius: var(--r);
+      border: 2px solid var(--plum);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: var(--plum-dark); border-color: var(--plum-dark); transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: transparent;
+      color: var(--plum);
+      font-family: 'Anek Telugu', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.55rem 1.3rem;
+      border-radius: var(--r);
+      border: 2px solid var(--plum);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { background: var(--plum-pale); }
+
+    /* ─── HERO ───────────────────────────────────────────── */
+    .hero {
+      padding-top: 68px;
+      background: var(--plum-dark);
+      color: var(--cream);
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* subtle botanical circle motif */
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.055);
+      right: -180px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.04);
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .hero-body {
+      display: flex;
+      align-items: center;
+      padding: 80px 5vw 60px;
+      max-width: 1140px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-text { max-width: 640px; }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(240,230,241,0.65);
+      border: 1px solid rgba(240,230,241,0.2);
+      padding: 0.3rem 0.9rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      color: #f5eef6;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: rgba(240,230,241,0.45);
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: rgba(240,230,241,0.7);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+    .btn-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--cream);
+      color: var(--plum-dark);
+      font-family: 'Anek Telugu', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.8rem 1.75rem;
+      border-radius: var(--r);
+      border: 2px solid var(--cream);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-hero:hover { background: var(--plum-pale); border-color: var(--plum-pale); transform: translateY(-1px); }
+
+    .btn-hero-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: rgba(240,230,241,0.75);
+      font-family: 'Anek Telugu', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 0.8rem 1.75rem;
+      border-radius: var(--r);
+      border: 2px solid rgba(240,230,241,0.2);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-hero-ghost:hover { border-color: rgba(240,230,241,0.5); color: rgba(240,230,241,1); }
+
+    /* ─── STATS BAR ──────────────────────────────────────── */
+    .stats-bar {
+      background: var(--plum);
+      padding: 28px 5vw;
+    }
+    .stats-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      flex: 1;
+      min-width: 120px;
+    }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: rgba(251,248,243,0.55);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .stat-divider {
+      width: 1px;
+      height: 36px;
+      background: rgba(251,248,243,0.15);
+      flex-shrink: 0;
+    }
+
+    /* ─── SECTION SHARED ─────────────────────────────────── */
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--plum-mid);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--plum-dark);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    /* ─── ABOUT ──────────────────────────────────────────── */
+    .about {
+      padding: 100px 5vw;
+      background: var(--cream);
+    }
+    .about-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-left .section-title { margin-bottom: 1.5rem; }
+    .about-left p {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--ink-mid);
+      margin-bottom: 1.25rem;
+      line-height: 1.8;
+    }
+    .about-left p strong { font-weight: 600; color: var(--ink); }
+
+    .pull-quote {
+      border-left: 3px solid var(--plum);
+      padding-left: 1.25rem;
+      margin: 2rem 0;
+    }
+    .pull-quote p {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--plum-dark);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .about-right { padding-top: 3.5rem; }
+
+    .pillar {
+      display: flex;
+      gap: 1.25rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .pillar:first-child { border-top: 1px solid var(--border); }
+
+    .pillar-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--plum-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .pillar-dot svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--plum);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .pillar-text h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--plum-dark);
+      margin-bottom: 0.2rem;
+    }
+    .pillar-text p {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--ink-light);
+      line-height: 1.6;
+    }
+
+    /* ─── HOW IT WORKS ───────────────────────────────────── */
+    .how {
+      background: var(--cream-alt);
+      padding: 100px 5vw;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .how-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .how-header {
+      max-width: 520px;
+      margin-bottom: 60px;
+    }
+    .how-header .section-title { margin-top: 0.5rem; margin-bottom: 1rem; }
+    .how-header p {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--ink-mid);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2px;
+      background: var(--border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+    }
+    .step {
+      background: var(--cream);
+      padding: 2rem 1.75rem;
+      position: relative;
+    }
+    .step-num {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--plum-pale);
+      line-height: 1;
+      margin-bottom: 1rem;
+      letter-spacing: -0.03em;
+    }
+    .step h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--plum-dark);
+      margin-bottom: 0.5rem;
+    }
+    .step p {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--ink-mid);
+      line-height: 1.65;
+    }
+
+    /* ─── CTA BAND ───────────────────────────────────────── */
+    .cta-band {
+      background: var(--plum);
+      padding: 80px 5vw;
+      text-align: center;
+    }
+    .cta-band-inner {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .cta-band h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+    }
+    .cta-band p {
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(251,248,243,0.65);
+      margin-bottom: 2rem;
+      line-height: 1.75;
+    }
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--cream);
+      color: var(--plum-dark);
+      font-family: 'Anek Telugu', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.85rem 2rem;
+      border-radius: var(--r);
+      border: 2px solid var(--cream);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-cta:hover { background: var(--plum-pale); border-color: var(--plum-pale); transform: translateY(-1px); }
+
+    /* ─── CONTACT / FORM ─────────────────────────────────── */
+    .contact {
+      padding: 100px 5vw;
+      background: var(--cream);
+    }
+    .contact-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-left { padding-top: 0.5rem; }
+    .contact-left .section-title { margin-top: 0.5rem; margin-bottom: 1.25rem; }
+    .contact-left p {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--ink-mid);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .trust-items { display: flex; flex-direction: column; gap: 0.9rem; }
+    .trust-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .trust-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--plum-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .trust-icon svg {
+      width: 13px;
+      height: 13px;
+      stroke: var(--plum);
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .trust-item span {
+      font-size: 0.88rem;
+      font-weight: 400;
+      color: var(--ink-mid);
+      line-height: 1.6;
+      padding-top: 4px;
+    }
+
+    /* FORM CARD */
+    .form-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 2.5rem;
+      box-shadow: 0 4px 40px rgba(74,44,77,0.07);
+    }
+
+    .form-card-header {
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .form-card-header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--plum-dark);
+      margin-bottom: 0.2rem;
+    }
+    .form-card-header p {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--ink-light);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .fgroup {
+      margin-bottom: 1.1rem;
+    }
+    .fgroup.full { grid-column: 1 / -1; }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-mid);
+      letter-spacing: 0.03em;
+      margin-bottom: 0.35rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.9rem;
+      font-family: 'Anek Telugu', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--ink);
+      background: var(--cream);
+      border: 1px solid rgba(74,44,77,0.18);
+      border-radius: var(--r);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+      line-height: 1.5;
+    }
+    input::placeholder, textarea::placeholder { color: var(--ink-light); font-weight: 300; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--plum-mid);
+      box-shadow: 0 0 0 3px rgba(74,44,77,0.09);
+      background: white;
+    }
+    textarea { resize: vertical; min-height: 90px; }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238a7a8c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.85rem center;
+      padding-right: 2.2rem;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 0.88rem;
+      background: var(--plum);
+      color: var(--cream);
+      border: 2px solid var(--plum);
+      border-radius: var(--r);
+      font-family: 'Anek Telugu', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 0.5rem;
+      letter-spacing: 0.01em;
+    }
+    .submit-btn:hover { background: var(--plum-dark); border-color: var(--plum-dark); transform: translateY(-1px); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: var(--ink-light);
+      margin-top: 0.9rem;
+    }
+
+    /* SUCCESS */
+    #form-success {
+      display: none;
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+    .success-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--plum-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+    }
+    .success-circle svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--plum);
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #form-success h3 { font-size: 1.2rem; font-weight: 700; color: var(--plum-dark); margin-bottom: 0.5rem; }
+    #form-success p { font-size: 0.9rem; font-weight: 300; color: var(--ink-mid); }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    footer {
+      background: var(--plum-dark);
+      color: var(--cream);
+      padding: 60px 5vw 40px;
+    }
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(251,248,243,0.1);
+      flex-wrap: wrap;
+    }
+    .footer-brand p {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: rgba(251,248,243,0.45);
+      margin-top: 0.5rem;
+      max-width: 260px;
+      line-height: 1.7;
+    }
+    .footer-logo-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: 0.02em;
+    }
+    .footer-links { display: flex; gap: 3rem; flex-wrap: wrap; }
+    .footer-col h5 {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(251,248,243,0.45);
+      margin-bottom: 1rem;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: rgba(251,248,243,0.65);
+      margin-bottom: 0.6rem;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--cream); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.75rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-bottom p {
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: rgba(251,248,243,0.3);
+    }
+
+    /* ─── SCROLL REVEAL ──────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── MOBILE NAV TOGGLE ──────────────────────────────── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--plum);
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 68px 0 0 0;
+      background: var(--cream);
+      z-index: 199;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--plum-dark);
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .about-inner { grid-template-columns: 1fr; gap: 48px; }
+      .about-right { padding-top: 0; }
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+      .form-row { grid-template-columns: 1fr; }
+      .fgroup.full { grid-column: auto; }
+      nav { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .hero-body { padding: 60px 5vw 40px; }
+      .stats-inner { justify-content: center; }
+      .stat-divider { display: none; }
+      .form-card { padding: 1.5rem; }
+      .footer-top { flex-direction: column; }
+      .footer-links { gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── HEADER ──────────────────────────────────────────── -->
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <span class="logo-main">PD UK Research</span>
+        <span class="logo-sub">Health Protocols</span>
+      </a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#how">How it works</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn-primary">Get your free protocol</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#about" onclick="closeMobileNav()">About</a>
+    <a href="#how" onclick="closeMobileNav()">How it works</a>
+    <a href="#contact" onclick="closeMobileNav()">Contact</a>
+    <a href="#contact" class="btn-primary" onclick="closeMobileNav()">Get your free protocol</a>
+  </div>
+
+  <!-- ─── HERO ────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="hero-text">
+        <div class="hero-eyebrow">Evidence-based health research &mdash; UK</div>
+        <h1>Health that works <em>harder</em> as you get older</h1>
+        <p class="hero-desc">PD UK Research translates cutting-edge clinical science into personalised health protocols for adults over 50. No guesswork. No generic advice. Just research that fits your life.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-hero">Get your free protocol</a>
+          <a href="#about" class="btn-hero-ghost">Learn more</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STATS BAR ────────────────────────────────────────── -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat">
+        <span class="stat-num">500+</span>
+        <span class="stat-label">Studies reviewed</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">50+</span>
+        <span class="stat-label">Target age group</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Core health areas</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">Free</span>
+        <span class="stat-label">Initial protocol</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── ABOUT ─────────────────────────────────────────────── -->
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div class="about-left reveal">
+        <div class="section-label">About PD UK Research</div>
+        <h2 class="section-title">Your body changes. Your health strategy should too.</h2>
+
+        <div class="pull-quote">
+          <p>"Generic health advice ignores the biology of ageing. We don't."</p>
+        </div>
+
+        <p>After 50, the rules change. Hormonal shifts, changes in muscle composition, altered metabolic rates and different nutritional needs mean that advice designed for younger adults often misses the mark entirely.</p>
+
+        <p>PD UK Research was founded to close that gap. We work directly from <strong>peer-reviewed clinical literature</strong> to build practical, personalised protocols that account for the real physiology of older adults in the UK.</p>
+
+        <p>Whether you're managing a specific health concern, trying to maintain your energy and mobility, or simply looking to age as well as possible, we translate the science into steps you can actually follow.</p>
+      </div>
+
+      <div class="about-right reveal">
+        <div class="pillar">
+          <div class="pillar-dot">
+            <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div class="pillar-text">
+            <h4>Metabolic health</h4>
+            <p>Blood sugar regulation, insulin sensitivity and weight management built around how the ageing metabolism actually behaves.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-dot">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div class="pillar-text">
+            <h4>Longevity nutrition</h4>
+            <p>Anti-inflammatory dietary strategies from the latest research on healthy ageing, adapted for realistic UK lifestyles.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-dot">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="pillar-text">
+            <h4>Mobility and strength</h4>
+            <p>Exercise protocols accounting for age-related changes in joints, tendons and muscle fibre composition.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-dot">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="pillar-text">
+            <h4>Cognitive wellbeing</h4>
+            <p>Sleep, stress management and brain health grounded in current neuroscience and validated in older adult populations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── HOW IT WORKS ──────────────────────────────────────── -->
+  <section class="how" id="how">
+    <div class="how-inner">
+      <div class="how-header reveal">
+        <div class="section-label">How it works</div>
+        <h2 class="section-title">From your details to your protocol in three steps</h2>
+        <p>We keep the process simple. No appointments, no waiting rooms, no jargon.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Tell us about yourself</h3>
+          <p>Share your age, your health concerns, and what you're looking to improve. The more context you give us, the more targeted your protocol can be.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>We review the research</h3>
+          <p>Our team matches your profile against current peer-reviewed literature across the four areas we specialise in.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Receive your protocol</h3>
+          <p>We deliver a clear, practical protocol to your inbox within 2 business days. No subscriptions required to get started.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <h3>Follow up anytime</h3>
+          <p>Have questions about your protocol? Want to refine it as your situation changes? We're here to help.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA BAND ───────────────────────────────────────────── -->
+  <section class="cta-band">
+    <div class="cta-band-inner reveal">
+      <h2>Ready to find out what the research says about your health?</h2>
+      <p>Your first protocol is completely free. No payment details, no commitments. Just science-backed guidance tailored to where you are right now.</p>
+      <a href="#contact" class="btn-cta">Request your free protocol &rarr;</a>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ────────────────────────────────────────────── -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div class="contact-left reveal">
+        <div class="section-label">Free protocol request</div>
+        <h2 class="section-title">Tell us where you're starting from</h2>
+        <p>Fill in the form and we'll prepare a personalised health protocol based on your situation. There's no obligation and your details are kept entirely private.</p>
+
+        <div class="trust-items">
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span>Completely free to request, no card details needed</span>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span>Delivered to your inbox within 2 business days</span>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span>Built from peer-reviewed clinical research</span>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span>Your information is never shared with third parties</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-right reveal">
+        <div class="form-card">
+          <div class="form-card-header">
+            <h3>Request your free health protocol</h3>
+            <p>Takes around 2 minutes to complete</p>
+          </div>
+
+          <div id="form-body">
+            <form id="protocol-form" novalidate>
+              <div class="form-row">
+                <div class="fgroup">
+                  <label for="fname">First name</label>
+                  <input type="text" id="fname" name="first_name" placeholder="Margaret" required />
+                </div>
+                <div class="fgroup">
+                  <label for="lname">Last name</label>
+                  <input type="text" id="lname" name="last_name" placeholder="Clarke" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="fgroup">
+                  <label for="email">Email address</label>
+                  <input type="email" id="email" name="email" placeholder="you@example.com" required />
+                </div>
+                <div class="fgroup">
+                  <label for="age">Your age</label>
+                  <input type="number" id="age" name="age" placeholder="64" min="40" max="99" required />
+                </div>
+              </div>
+
+              <div class="fgroup full">
+                <label for="area">Primary area of interest</label>
+                <select id="area" name="area" required>
+                  <option value="" disabled selected>Select an area</option>
+                  <option>Metabolic health and weight management</option>
+                  <option>Longevity and anti-ageing nutrition</option>
+                  <option>Mobility and strength</option>
+                  <option>Cognitive wellbeing and brain health</option>
+                  <option>Sleep and recovery</option>
+                  <option>General healthy ageing</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="fgroup full">
+                <label for="concerns">What health concerns are you experiencing?</label>
+                <textarea id="concerns" name="concerns" placeholder="e.g. low energy levels, joint stiffness, difficulty sleeping, unexplained weight gain, poor concentration..." required></textarea>
+              </div>
+
+              <div class="fgroup full">
+                <label for="goals">What would you like a protocol to help you achieve?</label>
+                <textarea id="goals" name="goals" placeholder="e.g. more energy day to day, better mobility, improved sleep quality, feeling sharper mentally..." required></textarea>
+              </div>
+
+              <button type="submit" class="submit-btn" id="submit-btn">Request my free protocol</button>
+              <p class="form-note">Your details are kept private and used only to prepare your personalised protocol.</p>
+            </form>
+          </div>
+
+          <div id="form-success">
+            <div class="success-circle">
+              <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3>Request received</h3>
+            <p>Thank you. Our team will review your details and send your personalised protocol within 2 business days.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo-text">PD UK Research</div>
+          <p>Evidence-based health protocols for adults over 50, grounded in peer-reviewed science.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h5>Site</h5>
+            <a href="#about">About</a>
+            <a href="#how">How it works</a>
+            <a href="#contact">Get a protocol</a>
+          </div>
+          <div class="footer-col">
+            <h5>Research areas</h5>
+            <a href="#about">Metabolic health</a>
+            <a href="#about">Nutrition</a>
+            <a href="#about">Mobility</a>
+            <a href="#about">Cognitive wellbeing</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 PD UK Research. All rights reserved. pduk.store</p>
+        <p>For research and informational purposes only. Not medical advice.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── JS ─────────────────────────────────────────────────── -->
+  <script>
+    /* Mobile nav */
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+    hamburger.addEventListener('click', () => mobileNav.classList.toggle('open'));
+    function closeMobileNav() { mobileNav.classList.remove('open'); }
+
+    /* Scroll reveal */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    /* Form submission via EmailJS */
+    const form = document.getElementById('protocol-form');
+    const formBody = document.getElementById('form-body');
+    const formSuccess = document.getElementById('form-success');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      /* Validate */
+      let valid = true;
+      form.querySelectorAll('[required]').forEach(f => {
+        if (!f.value.trim()) { f.style.borderColor = '#c0392b'; valid = false; }
+        else f.style.borderColor = '';
+      });
+      if (!valid) return;
+
+      submitBtn.textContent = 'Sending...';
+      submitBtn.disabled = true;
+
+      const d = Object.fromEntries(new FormData(form).entries());
+
+      const payload = {
+        service_id:   'YOUR_SERVICE_ID',
+        template_id:  'YOUR_TEMPLATE_ID',
+        user_id:      'YOUR_PUBLIC_KEY',
+        template_params: {
+          to_email:     'mercurialjerseys@gmail.com',
+          from_name:    d.first_name + ' ' + d.last_name,
+          reply_to:     d.email,
+          age:          d.age,
+          area:         d.area,
+          concerns:     d.concerns,
+          goals:        d.goals
+        }
+      };
+
+      try {
+        const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error();
+        formBody.style.display = 'none';
+        formSuccess.style.display = 'block';
+      } catch {
+        submitBtn.textContent = 'Something went wrong. Try again.';
+        submitBtn.disabled = false;
+        setTimeout(() => { submitBtn.textContent = 'Request my free protocol'; }, 3000);
+      }
+    });
+
+    /* Clear error states on input */
+    form.querySelectorAll('[required]').forEach(f => {
+      f.addEventListener('input', () => f.style.borderColor = '');
+    });
+  </script>
+
+</body>
+</html>
